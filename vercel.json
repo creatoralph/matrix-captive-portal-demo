@@ -1,9 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
+  "routes": [
     {
-      "source": "/:path((?!login\\.html$|captiveportal-portal-audio\\.mp3$).*)",
-      "destination": "/login.html?preview=1"
+      "src": "^/login\\.html$",
+      "dest": "/login.html"
+    },
+    {
+      "src": "^/captiveportal-portal-audio\\.mp3$",
+      "dest": "/captiveportal-portal-audio.mp3"
+    },
+    {
+      "src": "^/.*",
+      "status": 307,
+      "headers": {
+        "Location": "/login.html?preview=1"
+      }
     }
   ]
 }

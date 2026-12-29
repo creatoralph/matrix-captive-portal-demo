@@ -24,7 +24,7 @@ Rates, authentication options, and final scope are agreed per project.
 - Postpaid and prepaid views for exploring the portal layout
 - FAQ and package details
 - A form submission notice that confirms no credentials were sent
-- Vercel routing that keeps visitors on the preview instead of legacy template pages
+- Vercel routing that sends visitor paths to the preview instead of legacy template pages
 
 ## Run locally
 
@@ -43,7 +43,7 @@ Open [http://localhost:8000](http://localhost:8000). The root page opens the pre
 3. Leave the build command and output directory empty.
 4. Deploy and use the generated Vercel URL as the public demo link.
 
-`vercel.json` routes public paths to the preview and leaves the login page and its audio available. The static preview is not a substitute for configuring a real pfSense portal.
+`vercel.json` serves the demo login and audio directly and redirects other visitor paths to the preview. The static preview is not a substitute for configuring a real pfSense portal.
 
 ## pfSense source templates
 
@@ -53,6 +53,6 @@ For an actual installation, configure the Captive Portal zone, authentication or
 
 ## Repository and reuse
 
-This repository is private because it contains full template source and legacy sample content, including customer branding, contact information, and a payment QR code. Review and replace that content before using a template for another venue. Vercel routing does not conceal source committed to GitHub.
+This repository is private because it contains full template source and legacy sample content, including customer branding, contact information, and a payment QR code. Vercel redirects other page paths to the demo, but a static demo cannot conceal its client-side source, and a public GitHub repository exposes every committed file. Before launching a sales demo, keep the full template repository private and deploy only a reviewed demo build; replace or remove customer-specific branding and payment/contact details before publishing any template.
 
 No license is included. Do not redistribute or reuse the templates without written permission.
