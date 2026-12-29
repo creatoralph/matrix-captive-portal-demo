@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connected - Pakonek Wireless Internet</title>
+  
+    <!-- Preconnect to Google Fonts for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Moved font loading here from JS for faster rendering -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+  
+    <style>
+        :root {
+            --matrix-green: #00ff41;
+            --bg-dark-translucent: rgba(20, 20, 20, 0.85);
+            --bg-medium: #272727;
+            --bg-light: #333;
+            --text-primary: #fff;
+            --text-secondary: #a0a0a0;
+        }
+    
+        html { box-sizing: border-box; }
+        *, *:before, *:after { box-sizing: inherit; }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #000;
+            overflow: hidden; /* Prevent scrollbars on this full-screen page */
+        }
+    
+        .matrix-background {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .rain-column {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--matrix-green);
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            white-space: nowrap;
+            user-select: none;
+            font-size: 20px;
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.8);
+            animation: fall 10s infinite linear;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+
+        .portal-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-dark-translucent);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            text-align: center;
+            padding: 28px;
+
+            opacity: 0;
+            transform: scale(0.94) translateY(14px);
+            transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .portal-container.loaded {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    
+        .success-animation {
+            margin: 0 auto 14px;
+        }
+        .checkmark {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3;
+            stroke-miterlimit: 10;
+            animation: scale 0.3s ease-in-out 0.9s both;
+        }
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke: var(--matrix-green);
+            fill: transparent; /* Start transparent */
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards, 
+                       fill-anim 0.4s ease-in-out 0.4s forwards;
+        }
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: var(--text-primary); /* Changed to white for better contrast on green fill */
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        /* CORRECTED: Animate the SVG 'fill' property, not 'background-color' */
+        @keyframes fill-anim { 100% { fill: var(--matrix-green); } }
+
+        .portal-header h1 {
+            margin: 10px 0 8px;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            font-family: 'Share Tech Mono', monospace;
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+        }
+        .portal-header .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0; /* Remove default margin */
+        }
+
+        .portal-content p {
+            margin: 18px 0 0;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .portal-content a {
+            color: var(--matrix-green); /* Thematic link color */
+            font-weight: bold;
+            text-decoration: none;
+            transition: text-shadow 0.2s;
+        }
+        .portal-content a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 5px var(--matrix-green);
+        }
+
+        .footer-text { 
+            margin-top: 20px;
+            padding-top: 14px;
+            text-align: center; 
+            font-size: 0.9rem;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--matrix-green);
+            text-shadow: 0 0 3px rgba(0, 255, 65, 0.6);
+            border-top: 1px solid var(--bg-light); 
+        }
+
+        @media (max-width: 600px) {
+            .portal-wrapper { padding: 10px; }
+            .portal-container { width: 95%; padding: 22px 16px; }
+            .checkmark { width: 80px; height: 80px; }
+            .portal-header h1 { font-size: 1.6rem; }
+            .portal-header .subtitle { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-background" id="matrix-rain"></div>
+
+    <div class="portal-wrapper">
+        <div class="portal-container">
+            <!-- The audio source file must be in the same directory on your server -->
+            <audio id="success-sound" preload="auto" src="captiveportal-portal-audio.mp3"></audio>
+      
+            <div class="success-animation">
+                <!-- ADDED: Accessibility attributes for this decorative icon -->
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+                    <title>Success Checkmark</title>
+                    <circle class="checkmark__circle" cx="26" cy="26" r="25"/>
+                    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+
+            <header class="portal-header">
+                <h1>Connection Established</h1>
+                <p class="subtitle">Welcome to the real world.</p>
+            </header>
+
+            <main class="portal-content">
+                <p>Initializing uplink...<br>If you are not redirected, <a id="redirect-link" href="#">click here to proceed</a>.</p>
+            </main>
+
+            <!-- ADDED: Consistent footer -->
+            <footer class="footer-text">
+                // System handshake complete
+            </footer>
+        </div>
+    </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- CONFIGURATION ---
+        // This variable is replaced by the captive portal system (e.g., pfSense)
+        const redirectUrl = "$PORTAL_REDIRURL$";
+
+        const redirectDelay = 5000; // 5 seconds
+        // ---------------------
+
+        // Ensure container animates in smoothly
+        setTimeout(() => {
+            document.querySelector('.portal-container').classList.add('loaded');
+        }, 100);
+
+        // Play success sound, catching potential browser block
+        const audio = document.getElementById('success-sound');
+        if (audio) {
+            let audioStarted = false;
+            let audioStarting = false;
+            const startAudio = () => {
+                if (audioStarted || audioStarting) return;
+                audioStarting = true;
+                audio.play().then(() => {
+                    audioStarted = true;
+                    document.removeEventListener('pointerdown', startAudio);
+                    document.removeEventListener('keydown', startAudio);
+                }).catch(error => {
+                    if (error.name !== 'NotAllowedError') {
+                        console.error('Success audio playback failed:', error);
+                    }
+                }).finally(() => {
+                    audioStarting = false;
+                });
+            };
+            document.addEventListener('pointerdown', startAudio);
+            document.addEventListener('keydown', startAudio);
+            startAudio();
+        }
+        
+        // Set the fallback link's destination
+        const redirectLink = document.getElementById('redirect-link');
+        // This check is important. It prevents setting a broken link if the placeholder isn't replaced.
+        if (redirectLink && redirectUrl && redirectUrl !== "$PORTAL_REDIRURL$") {
+            redirectLink.href = redirectUrl;
+        } else if (redirectLink && redirectUrl === "$PORTAL_REDIRURL$") {
+            redirectLink.href = "login.html?preview=1";
+        }
+
+        // Redirect the user after the specified delay
+        setTimeout(() => {
+            // Check if the redirectUrl is a valid URL and not the placeholder
+            if (redirectUrl && redirectUrl.startsWith('http')) {
+                window.location.href = redirectUrl;
+            } else {
+                console.log("Redirect skipped: redirectUrl is not a valid URL.", redirectUrl);
+            }
+        }, redirectDelay);
+
+        // Initialize the responsive matrix background
+        createMatrixRain();
+        window.addEventListener('resize', createMatrixRain);
+    });
+
+    function createMatrixRain() {
+        const background = document.getElementById('matrix-rain');
+        if (!background) return;
+        const chars = 'ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂﾁﾀKECL0123456789Z';
+        const columnCount = Math.floor(window.innerWidth / 20);
+
+        background.innerHTML = ''; // Clear existing columns
+
+        for (let i = 0; i < columnCount; i++) {
+            const column = document.createElement('div');
+            column.className = 'rain-column';
+            let columnText = '';
+            for (let j = 0; j < (30 + Math.random() * 40); j++) { // Randomize height
+                columnText += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            column.innerText = columnText;
+            column.style.animationDelay = `${Math.random() * -10}s`;
+            column.style.animationDuration = `${5 + Math.random() * 5}s`;
+            column.style.left = `${i * 20}px`;
+            background.appendChild(column);
+        }
+    }
+  </script>
+
+</body>
+</html>

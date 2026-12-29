@@ -1,0 +1,29 @@
+<!-- Voucher Code Section (This one is custom, so it will not be auto-filled by pfSense) -->
+<div class="voucher-code-box">
+    <span class="code-label">Access Key:</span>
+    <!-- Note: pfSense does not re-display the voucher code on the status page. -->
+    <!-- You can remove this box or leave it as a design element. -->
+    <span class="code-value">ACTIVATED</span>
+</div>
+
+<dl class="voucher-details">
+    <div class="detail-row">
+        <dt>Plan Title:</dt>
+        <!-- The "Roll" in pfSense is your Plan/Batch name -->
+        <dd>$voucher_roll$</dd> <!-- CORRECT -->
+    </div>
+    <div class="detail-row">
+        <dt>Time Allotment:</dt>
+        <!-- This placeholder shows the minutes granted -->
+        <dd>$voucher_minutes$ Minutes</dd> <!-- CORRECT -->
+    </div>
+    <div class="detail-row">
+        <dt>Session Expires:</dt>
+        <!-- This shows the exact date and time of expiration -->
+        <dd>$session_expire_time$</dd> <!-- CORRECT -->
+    </div>
+    <div class="detail-row">
+        <dt>Status:</dt>
+        <dd class="status-active">ACTIVE</dd>
+    </div>
+</dl>
