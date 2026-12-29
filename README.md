@@ -12,6 +12,21 @@ The public Vercel deployment is the customer-facing preview. It demonstrates the
 
 [Discuss a project on LinkedIn](https://www.linkedin.com/in/thecreatoralph/)
 
+## Screenshots
+
+These screenshots show the portal interface and example connection states. Payment and account details are redacted from the blocked-page image.
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/login.png" alt="Matrix captive portal login preview"></td>
+    <td width="50%"><img src="screenshots/faq.png" alt="Matrix captive portal FAQ"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/blocked.png" alt="Blocked connection page with payment details redacted"></td>
+    <td width="50%"><img src="screenshots/success.png" alt="Successful connection page"></td>
+  </tr>
+</table>
+
 ## What the service includes
 
 - A portal template customized to a venue's brand and access flow
