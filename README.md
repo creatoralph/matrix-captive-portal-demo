@@ -8,6 +8,8 @@ A customizable public Wi-Fi captive portal concept for cafés, parks, hotels, an
 
 The public Vercel deployment is the customer-facing preview. It demonstrates the portal flow without connecting to a captive network. The **Get your portal** and **Package & Setup** links lead to the creator's LinkedIn profile:
 
+[Open the live demo](https://matrix-captive-portal-demo.vercel.app/)
+
 [Discuss a project on LinkedIn](https://www.linkedin.com/in/thecreatoralph/)
 
 ## What the service includes
